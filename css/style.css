@@ -1,0 +1,496 @@
+/******************************************************************************
+
+  Talento TECH - Front-End Js
+  Profesor: Nicolas Fernandez
+  Alumno: Cristian Romero
+  Fecha: 02/12/2026
+  Archivo: style.css
+
+  negro_01  -->  #333 (Gris oscuro)
+  negro_02  -->  #000 (Negro intenso)
+  claro_01  -->  #fff6ea (Crema claro)
+  claro_02  -->  #fcd098 (Crema oscuro)
+  blanco_01 --> 
+  azul_01   -->  #1877F2
+  marron_01 -->  #a06a24 (Claro)
+  marron_02 -->  #744c19 (Oscuro)
+  marron_03 -->  #FFD34D (de
+
+
+  Se utiliza el template del profesor para la creacion de una pagina web personalizada.
+
+******************************************************************************/
+
+  /*===========================================================================
+    1) RESET BASICO
+       Sacamos los margenes que el navegador pone por defecto.
+  ===========================================================================*/
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* el padding NO agranda la caja */
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    /* color: #222; */      /* Opcion 1: Color texto body ejemplo */
+    color: #333;          /* Opcion 2: Color texto body negro_01 */
+    background: #FAFAFA;
+  }
+
+  /* Clase reutilizable: centra el contenido y le pone un ancho maximo */
+
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;          /* 0 arriba/abajo, auto a los costados = centrado */
+    padding: 0 20px;
+  }
+
+  /*===========================================================================
+    2) HEADER
+       display:flex + justify-content:space-between
+       => logo a la izquierda, menu a la derecha.
+  ===========================================================================*/
+
+  header {
+    /* background: #2F8F83; */    /* Opcion 1: Fondo header ejemplo */
+    background: #333;           /* Opcion 2: Fondo header negro_01 */
+    color: white;
+    padding: 15px 0;
+  }
+
+  .barra-nav {
+    display: flex;
+    justify-content: space-between;  /* separa logo y menu a los extremos */
+    align-items: center;             /* los alinea a la misma altura */
+    flex-wrap: wrap;                 /* en pantallas chicas bajan de linea */
+    gap: 15px;
+  }
+
+  .logo {
+    /* font-size: 24px; */      /* Opcion 1: Tamaño de letra de ejemplo */
+    font-size: 36px;            /* Opcion 2: Tamaño de letra de logo = 36 */
+    font-weight: bold;          /* Letras en negritas */
+    font-style: italic;         /* Letras inclinadas */
+
+  }
+
+  .logo span {
+    color: #FFD34D;          /* Colorea solo una parte del nombre del logo */
+  }
+
+  /* El menu tambien es flex: los <li> quedan en fila */
+  .menu {
+    display: flex;
+    /* gap: 20px; */
+    gap: 24px;
+    list-style: none;        /* saca los puntitos de la lista */
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .menu a:hover {
+    color: #FFD34D;
+  }
+
+  /*===========================================================================
+    3) HERO (banner de bienvenida)
+  ===========================================================================*/
+
+  .hero {
+    /* background: #1F6F66; */    /* Opcion 1: Fondo de banner ejemplo */
+    background: #fff6ea;        /* Opcion 2: Fondo de banner claro_1 */
+    font-weight: bold;
+    /* color: white; */           /* Opcion 1: Color texto de banner ejemplo */
+    color: #333;                /* Opcion 2: Color texto de banner negro_01 */
+    text-align: center;
+    padding: 60px 20px;
+    
+  }
+    
+  .hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  .boton {
+    display: inline-block;
+    margin-top: 20px;
+    /* background: #FFD34D; */    /* Opcion 1: Color boton sin presionar ejemplo */
+    background: #333;           /* Opcion 2: Color boton sin presionar negro_01 */
+    /* color: #222; */      /* Opcion 1: Color texto boton ejemplo */
+    color: #FFF;         /* Opcion 2: Color texto boton blanco_01 */
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .boton:hover {
+    /* background: #FFC107; */    /* Opcion 1: Color boton presionado ejemplo */
+    background: #000;           /* Opcion 2: Color boton presionado negro_02 */
+  }
+
+  /* ============================================================
+     4) MAIN + GRILLA DE PRODUCTOS
+     Este es el flexbox mas importante del ejercicio:
+     flex-wrap: wrap  => las cards bajan de linea solas.
+     ============================================================ */
+
+  main {
+    padding-top: 30px;        /* Se agrega para darle un pequeño margen */
+    background: #fcd098;    /* Se agrega para cambiar el color de fondo a claro_02 */
+    padding-bottom: 50px;
+  }
+
+  .titulo-seccion {
+    text-align: center;
+    margin: 50px 0 30px;
+    font-size: 28px;
+  }
+
+  .grilla-productos {
+    display: flex;
+    flex-wrap: wrap;          /* si no entran, pasan a la fila de abajo */
+    gap: 25px;                /* separacion entre cards */
+    justify-content: center;
+  }
+
+  /* flex: crecer | achicarse | ancho base
+     Con 320px de base entran 3 por fila en pantalla grande,
+     2 en tablet y 1 en celular. */
+  .card {
+    flex: 0 1 320px;
+    /* background: white; */      /* Opcion 1: Fondo de card ejemplo */
+    background: #fff6ea;        /* Opcion 2: Fondo de card claro_1 */
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    overflow: hidden;         /* recorta la imagen a las esquinas redondeadas */
+    display: flex;
+    flex-direction: column;   /* imagen arriba, texto abajo (en columna) */
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;        /* la imagen se recorta sin deformarse */
+    display: block;
+  }
+
+  .card-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;                  /* ocupa el espacio sobrante: cards parejas */
+  }
+
+  .categoria {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* color: #2F8F83; */
+    color: #744c19;
+    letter-spacing: 1px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .precio {
+    font-size: 20px;
+    font-weight: bold;
+
+    /* color: #1F6F66; */     /* Opcion 1: Color precio ejemplo */
+    color: #000;            /* Opcion 2: Color precio negro_02 */
+
+    margin-top: auto;       /* empuja el precio al fondo de la card */
+  }
+
+  .card button {
+    /* background: #2F8F83; */
+    background: #a06a24;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .card button:hover {
+    /* background: #1F6F66; */
+    background: #744c19;
+  }
+
+  /* ============================================================
+     5) FOOTER
+     Otra vez flex: tres columnas que se acomodan solas.
+     ============================================================ */
+
+  footer {
+    /* background: #222; */   /* Opcion 1: Fondo footer ejemplo */
+    background: #333;       /* Opcion 2: Fondo footer negro_01 */
+    color: #DDD;
+    padding: 40px 0 20px;
+  }
+
+  .footer-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .columna {
+    flex: 1 1 250px;          /* crece, se achica, base 250px */
+  }
+
+  .columna h4 {
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .columna ul {
+    list-style: none;
+  }
+
+  .columna a {
+    color: #DDD;
+    text-decoration: none;
+  }
+
+  .columna a:hover {
+    color: #FFD34D;
+  }
+
+  /* Los iconos de redes, en fila y separados */
+  .redes {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  /* Cada icono va dentro de un circulo.
+     Usamos flex para centrarlo adentro. */
+  .redes a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+  }
+
+  .redes a:hover {
+    /* background: #2F8F83; */
+    background: #1877F2;
+    color: white;
+  }
+
+  .copyright {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
+  }
+
+  /* ============================================================
+     6) SECCION DE CONTACTO
+     Otro flex: datos a un lado y el mapa al otro.
+     Con flex-wrap, en celular el mapa baja abajo de los datos.
+     ============================================================ */
+
+  .bloque-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: stretch;
+  }
+
+  .datos-contacto {
+    flex: 1 1 320px;          /* crece, se achica, base 320px */
+    background: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 25px;
+  }
+
+  .datos-contacto h3 {
+    font-size: 18px;
+    /* color: #1F6F66; */     /* Opcion 1: Color de textos seccion contactos ejemplo */
+    color: #1877F2;         /* Opcion 2: Color de textos seccion contactos azul_01 */
+    margin-bottom: 10px;
+  }
+
+  .datos-contacto ul {
+    list-style: none;
+    margin-bottom: 25px;
+  }
+
+  .datos-contacto li {
+    padding: 6px 0;
+  }
+
+  /* Los iconos quedan todos alineados a la misma distancia */
+  .datos-contacto li i {
+    /* color: #2F8F83; */   /* Opcion 1: Color de iconos ejemplo */
+    color: #1877F2;       /* Opcion 2: Color de iconos azul_01 */
+    width: 22px;
+  }
+
+  .datos-contacto a {
+    /* color: #222; */      /* Opcion 1: Color de letra de datos-contacto ejemplo */
+    color: #000;          /* Opcion 2: Color de letra de datos-contacto negro_02 */
+    text-decoration: none;
+  }
+
+  .datos-contacto a:hover {
+    /* color: #2F8F83; */
+    color: #1877F2;
+    text-decoration: underline;
+  }
+
+  .nota {
+    font-size: 13px;
+    color: #777;
+  }
+
+  /* El mapa: el iframe ocupa todo el ancho de su columna */
+
+  .mapa {
+    flex: 1 1 420px;
+    min-height: 340px;
+    border-radius: 8px;
+    overflow: hidden;         /* recorta el mapa a las esquinas redondeadas */
+    border: 1px solid #E0E0E0;
+  }
+
+  .mapa iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;                /* saca el borde gris que trae el iframe */
+    display: block;
+  }
+
+  /* ============================================================
+     7) ICONO DEL CARRITO EN EL HEADER
+     El numerito es un circulo amarillo al lado del icono.
+     ============================================================ */
+
+  .contador {
+    background: #FFD34D;
+    color: #222;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 4px;
+  }
+
+  /* ============================================================
+     8) PAGINA FINALIZAR COMPRA
+     Dos columnas con flex: carrito a la izquierda, datos a la derecha.
+     ============================================================ */
+     
+  .bloque-checkout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+  }
+
+  .resumen-carrito,
+  .formulario-compra {
+    flex: 1 1 320px;
+    background: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 25px;
+  }
+
+  .resumen-carrito h3,
+  .formulario-compra h3 {
+    color: #1F6F66;
+    margin-bottom: 15px;
+  }
+
+  /* Cada fila del carrito: nombre | cantidad | precio | boton */
+  .item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EEE;
+  }
+
+  .item-nombre {
+    flex: 1;                  /* el nombre ocupa todo el espacio que sobra */
+  }
+
+  .item-precio {
+    font-weight: bold;
+  }
+
+  .item-carrito button {
+    background: none;
+    border: none;
+    color: #C94F4F;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .carrito-vacio a {
+    color: #2F8F83;
+  }
+
+  .total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0 15px;
+    color: #1F6F66;
+  }
+
+  .boton-secundario {
+    background: none;
+    border: 1px solid #C94F4F;
+    color: #C94F4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .formulario-compra label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+
+  .formulario-compra input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    font-size: 15px;
+  }
+
+  .formulario-compra .boton {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+  }
