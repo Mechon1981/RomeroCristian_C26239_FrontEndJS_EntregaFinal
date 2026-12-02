@@ -4,7 +4,7 @@
   Profesor: Nicolas Fernandez
   Alumno: Cristian Romero
   Fecha: 02/12/2026
-  Archivo: finalizar.js
+  Archivo: index.html
 
   PAGINA DE FINALIZAR COMPRA
   Se utiliza el template del profesor para la creacion de una pagina web personalizada.
