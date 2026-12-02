@@ -1,0 +1,180 @@
+<!-- **************************************************************************
+
+  Talento TECH - Front-End Js
+  Profesor: Nicolas Fernandez
+  Alumno: Cristian Romero
+  Fecha: 02/12/2026
+  Archivo: index.html
+
+  Se utiliza el template del profesor para la creacion de una pagina web personalizada.
+
+*************************************************************************** -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentoTech Store </title>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css" >
+
+</head>
+<body>
+
+<!-- ==========================================================================
+==================================== HEADER ===================================
+=========================================================================== -->
+
+<header>
+  <div class="contenedor barra-nav">
+    <!-- <div class="logo">De<span> Campo</span> Store</div> -->   <!-- Opcion 1: Se colorea una palabra de la frase (ejemplo) -->
+    <div class="logo"> <span>De Campo Store</span> </div>          <!-- Opcion 2: Se colorea toda la frase -->
+                                                                   <!-- Opcion 3: Poner directamente un logo -->
+
+    <nav>
+      <ul class="menu">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="finalizar.html" class="icono-carrito">
+          <i class="fa-solid fa-cart-shopping"></i> Carrito
+          <span id="contador-carrito" class="contador">0</span></a></li>
+      </ul>
+    </nav>
+    
+  </div>
+</header>
+
+<!-- ==========================================================================
+==================================== MAIN =====================================
+=========================================================================== -->
+
+<main>
+
+  <!-- ----------------------- Banner de bienvenida ----------------------- -->
+
+  <section class="hero">
+    <h1> TEMPORADA VERANO 26/27</h1>
+    <p><span>El estilo del alma libre. Ropa y accesorios frescos, naturales y con un diseño único.</span></p>
+    <p>(Envíos a todo el país)</p>
+    <a href="#productos" class="boton">Ver productos</a>
+  </section>
+
+  <!-- ---------- Seccion de productos (se arma con JavaScript) ----------- -->
+
+  <section id="productos" class="contenedor">
+    <h2 class="titulo-seccion">Nuestros productos</h2>
+
+    <!-- Las cards se crean con JavaScript desde el array de js/productos.js -->
+
+    <div id="grilla-productos" class="grilla-productos"></div>
+  </section>
+
+  <!-- --- Seccion de contacto: datos a la izquierda, mapa a la derecha --- -->
+
+  <section id="contacto" class="contenedor">
+    <h2 class="titulo-seccion">Donde encontrarnos</h2>
+
+    <div class="bloque-contacto">
+
+      <!-- ----------------------- Columna de datos ----------------------- -->
+
+      <div class="datos-contacto">
+        <h3>Local central</h3>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Junin 400, CABA - Argentina</li>
+          <li><i class="fa-solid fa-clock"></i> Lunes a Viernes de 0900 a 1700 hrs</li>
+        </ul>
+
+        <h3>Telefonos</h3>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> Ventas: <a href="tel:+541145550001">+54 11 4555-0001</a></li>
+          <li><i class="fa-solid fa-headset"></i> Posventa: <a href="tel:+541145550002">+54 11 4555-0002</a></li>
+          <li><i class="fa-brands fa-whatsapp"></i> WhatsApp: <a href="tel:+5491145550003">+54 9 11 4555-0003</a></li>
+          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:decampo@gmail.com.ar">decampo@gmail.com.ar</a></li>
+        </ul>
+        <p class="nota">* Datos de contacto ficticios, solo de ejemplo.</p>
+      </div>
+
+      <!-- ----------- Columna del mapa: iframe de Google Maps -----------  -->
+
+      <div class="mapa">
+        <iframe
+          src="https://www.google.com/maps?q=Junin%20400%20CABA&z=16&output=embed"
+          title="Mapa de De Campo, CABA, Buenos Aires"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ==========================================================================
+==================================== FOOTER ===================================
+=========================================================================== -->
+
+<footer>
+  <div class="contenedor footer-columnas">
+
+    <!-- ----------------- Columna 1: sobre la tienda --------------------- -->
+
+    <div class="columna">
+      
+      <!-- <h4>TalentoTech Store</h4>
+      <p>Tienda de ropa creada como ejemplo para el curso de Desarrollo Web de TalentoTech.</p> -->
+
+      <h4>De Campo Store</h4>
+      <p>Indumentaria y accesorios con un aire de campo.</p>
+      <p>Estilo y calidad.</p>
+         
+    </div>
+
+    <!-- ---------------------- Columna 2: contacto ----------------------- -->
+
+    <div class="columna">
+      <h4>Contacto</h4>
+      <ul>
+        <li><i class="fa-solid fa-envelope"></i> decampo@gmail.com</li>
+        <!-- <li><i class="fa-solid fa-phone"></i> +54 11 4555-0001</li> -->
+        <li><i class="fa-brands fa-whatsapp"></i> +54 9 11 4555-0003</li>
+        <li><i class="fa-solid fa-location-dot"></i> Junin 400, CABA - Argentina</li>
+      </ul>
+    </div>
+
+    <!-- ------ Columna 3: redes sociales con iconos de Font Awesome ------ -->
+
+    <div class="columna">
+      <h4>Seguinos</h4>
+      <p>@decampo</p>
+      <div class="redes">
+        <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <!-- <a href="#" title="X"><i class="fa-brands fa-x-twitter"></i></a> -->
+        <!-- <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a> -->
+        <!-- <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a> -->
+        <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="copyright">&copy; Catálogo Online - by Carolina S.</p>
+</footer>
+
+<!-- --------- SweetAlert2: libreria para mostrar alertas lindas ---------- -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
+
+<!-- ---- El orden importa: primero los datos, despues las funciones ------ -->
+
+<script src="js/productos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/index.js"></script>
+
+</body>
+</html>
